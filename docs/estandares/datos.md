@@ -4,17 +4,17 @@ Stack: Python, SQL (SQLite), pytest. Además de [general.md](general.md).
 
 ## Nombres
 
-| Qué | Formato | Ejemplo |
-|---|---|---|
-| Módulos Python | `snake_case.py` | `liga.py` |
-| Funciones y variables | `snake_case` | `goles_por_fecha` |
-| Constantes | `UPPER_SNAKE_CASE` | `RAIZ` |
-| Consultas SQL | `sql/<nombre_consulta>.sql` | `goles_por_fecha.sql` |
-| CSV | `data/<plural>.csv` | `partidos.csv` |
-| Tablas y columnas SQL | `snake_case`, plural la tabla | `partidos`, `goles_local` |
-| Tests | `tests/test_<tema>.py` | `test_liga.py` |
-| Funciones de test | `test_ca<N>_<frase>` | `test_ca1_suma_goles_por_fecha` |
-| E2E | `tests/test_e2e.py`, `@pytest.mark.e2e` | |
+| Qué                   | Formato                                 | Ejemplo                         |
+| --------------------- | --------------------------------------- | ------------------------------- |
+| Módulos Python        | `snake_case.py`                         | `liga.py`                       |
+| Funciones y variables | `snake_case`                            | `goles_por_fecha`               |
+| Constantes            | `UPPER_SNAKE_CASE`                      | `RAIZ`                          |
+| Consultas SQL         | `sql/<nombre_consulta>.sql`             | `goles_por_fecha.sql`           |
+| CSV                   | `data/<plural>.csv`                     | `partidos.csv`                  |
+| Tablas y columnas SQL | `snake_case`, plural la tabla           | `partidos`, `goles_local`       |
+| Tests                 | `tests/test_<tema>.py`                  | `test_liga.py`                  |
+| Funciones de test     | `test_ca<N>_<frase>`                    | `test_ca1_suma_goles_por_fecha` |
+| E2E                   | `tests/test_e2e.py`, `@pytest.mark.e2e` |                                 |
 
 ## Arquitectura
 
@@ -47,3 +47,17 @@ tests/        pytest
 ## Tests
 
 - pytest. Comandos: `python -m pytest -m "not e2e"` y `python -m pytest -m e2e`.
+
+## Calidad de datos
+
+- No hardcodear nombres de equipos, resultados ni posiciones.
+- No asumir que los partidos del CSV están ordenados por fecha.
+- Tratar explícitamente los valores NULL y los datos incompletos.
+- No calcular resultados de partidos que todavía no se jugaron.
+
+## Mantenibilidad
+
+- Evitar duplicar lógica entre las consultas.
+- Mantener la lógica SQL dentro de archivos independientes.
+- No introducir dependencias adicionales.
+- Los resultados deben ser deterministas cuando se apliquen los criterios de orden definidos en la spec.
