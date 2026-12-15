@@ -1,0 +1,9 @@
+- HU-1: cumplida; `test_hu1_muestra_la_tabla_de_posiciones_del_torneo` verifica encabezado, primera fila y cantidad total.
+- CA-1: cumplido; `test_ca1_incluye_equipo_sin_partidos_completos_con_estadisticas_en_cero` verifica estadísticas en cero.
+- CA-2: cumplido por `test_ca2_calcula_estadisticas_solo_con_partidos_completos`; falta un caso con solo uno de los goles en `NULL`.
+- CA-3: cumplido; `test_ca3_ordena_por_puntos_diferencia_goles_y_nombre` compara el orden completo.
+- CA-4: cumplido; `test_ca4_imprime_encabezados_y_una_fila_por_equipo` verifica encabezado y número de líneas.
+- T3 está marcada antes de T4 en `tasks.md`; la aprobación humana precedió la creación E2E.
+- `tasks.md`: T1–T5 están marcadas y coinciden con lo ejecutado.
+- No se observa código exclusivo para tests ni cambios fuera del alcance.
+- La revisión señaló palabras clave SQL en minúscula y alias sin `AS`; la inspección del archivo no confirmó esos hallazgos: las palabras clave están en mayúscula y los alias usan `AS`. La consulta tiene 25 líneas.

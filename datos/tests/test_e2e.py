@@ -4,11 +4,19 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).parent.parent / "liga.py"
+RAIZ = Path(__file__).parents[1]
 
 
 @pytest.mark.e2e
-def test_el_script_corre_de_punta_a_punta():
-    salida = subprocess.run([sys.executable, str(SCRIPT)], capture_output=True, text=True, check=True)
+def test_hu1_muestra_la_tabla_de_posiciones_del_torneo():
+    resultado = subprocess.run(
+        [sys.executable, str(RAIZ / "liga.py")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    filas = resultado.stdout.splitlines()
 
-    assert "Fecha 1: 10 goles" in salida.stdout
+    assert "equipo" in filas[0].lower()
+    assert filas[1].startswith("boca-unidos | ")
+    assert len(filas) == 9

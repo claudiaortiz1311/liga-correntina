@@ -10,3 +10,8 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `python liga.py`
+
+## Tabla de posiciones
+
+La tabla muestra partidos jugados, resultados, goles, diferencia y puntos; los partidos incompletos no cuentan.
+Para verla: `python liga.py`. Para validar: `python -m pytest -m "not e2e"` y `python -m pytest -m e2e`.
